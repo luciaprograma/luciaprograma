@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt">
   <head>
-    <!-- Google tag (gtag.js) -->
     <script
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-GHQGQ227YE"
@@ -12,7 +11,6 @@
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
-
       gtag("config", "G-GHQGQ227YE");
     </script>
     <meta charset="UTF-8" />
@@ -82,251 +80,191 @@
     </script>
   </head>
   <body>
+    <header class="header">
+      <nav class="menu-bar">
+        <div class="menu-item">
+          <button class="menu-btn">Curriculum Vitae</button>
+          <div class="submenu">
+            <a href="cv/cv-en.html" target="_blank">Currículo em Inglês</a>
+            <a href="cv/cv-es.html" target="_blank">Currículo em Espanhol</a>
+          </div>
+        </div>
+
+        <div class="menu-item lang-switcher">
+          <a href="index.html" class="flag-link">
+            <img src="img/EN.png" alt="Inglês" class="flag-img" />
+            <span>EN</span>
+          </a>
+          <a href="index-es.html" class="flag-link">
+            <img src="img/ES.png" alt="Espanhol" class="flag-img" />
+            <span>ES</span>
+          </a>
+        </div>
+
+        <div class="menu-item">
+          <button
+            class="menu-btn"
+            onclick="window.open('https://github.com/luciaprograma')"
+          >
+            REPOSITÓRIO GIT
+          </button>
+        </div>
+      </nav>
+    </header>
+
     <main>
-      <header class="header">
-        <nav class="menu-bar">
-          <div class="menu-item">
-            <button class="menu-btn">Curriculum Vitae</button>
-            <div class="submenu">
-              <a href="cv/cv-en.html" target="_blank">Currículo em Inglês</a>
-              <a href="cv/cv-es.html" target="_blank">Currículo em Espanhol</a>
-            </div>
-          </div>
-
-          <div class="menu-item lang-switcher">
-            <a href="index-es.html" class="flag-link">
-              <img src="img/ES.png" alt="Español" class="flag-img" />
-              <span>SPA</span>
-            </a>
-            <a href="index.html" class="flag-link">
-              <img src="img/EN.png" alt="English" class="flag-img" />
-              <span>EN</span>
-            </a>
-          </div>
-
-          <div class="menu-item">
-            <button
-              class="menu-btn"
-              onclick="window.open('https://github.com/luciaprograma')"
-            >
-              REPOSITÓRIO GIT
-            </button>
-          </div>
-
-          <div class="menu-item">
-            <button class="menu-btn">CONTATO</button>
-            <div class="submenu">
-              <a href="https://wa.me/5492234557946">
-                <span class="icon-text"
-                  ><i class="fab fa-whatsapp"></i>WhatsApp</span
-                >
-              </a>
-              <a
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=luciaeguzman@gmail.com"
-              >
-                <span class="icon-text"
-                  ><i class="far fa-envelope"></i>Gmail</span
-                >
-              </a>
-              <a href="https://www.linkedin.com/in/luciaguzmandev">
-                <span class="icon-text"
-                  ><i class="fab fa-linkedin"></i>LinkedIn</span
-                >
-              </a>
-            </div>
-          </div>
-        </nav>
-      </header>
-
-      <!-- HERO Section -->
       <section class="hero">
         <div class="hero-content">
           <h1>Lucia Guzman</h1>
-          <p>Desenvolvedora de Aplicações Mobile e Web</p>
-          <a class="profile_image">
-            <img src="img/profile_picture.png" alt="foto de perfil" />
-          </a>
-          <p>
-            Desenvolvedora proativa e apaixonada por transformar ideias
-            complexas em soluções digitais intuitivas e centradas no usuário.
+          <p class="shared-paragraph">
+            Desenvolvedora de Aplicações Mobile e Web
           </p>
-          <a href="#web-proyects" class="btn-main">Ver Meus Projetos</a>
+          <div class="profile_image">
+            <img src="img/profile_picture.png" alt="foto de perfil" />
+          </div>
+          <p class="shared-paragraph">
+            Desenvolvedora full stack: atuo em frontend e backend, em
+            aplicações mobile e web, especializada em React Native,
+            JavaScript, CSS, PHP e MySQL. Crio soluções digitais de alto
+            desempenho com foco em experiência do usuário e arquitetura
+            escalável.
+          </p>
+          <p class="shared-paragraph">
+            Apaixonada por aprendizado contínuo, falo espanhol, inglês e
+            português. Confira meus tutoriais no meu canal do YouTube.
+          </p>
+          <a href="#fullstack-projects" class="btn-common">Ver Meus Projetos</a>
+          <div class="about-social-container">
+            <a
+              href="https://www.youtube.com/@luciaprograma"
+              class="btn-common"
+              target="_blank"
+            >
+              <i class="fab fa-youtube"></i> YouTube
+            </a>
+          </div>
         </div>
       </section>
 
-      <!-- SOBRE MIM -->
-      <section id="CTM" class="about-me">
-        <h2>Sobre Mim</h2>
-        <p>
-          Desenvolvedora full stack, atuando em frontend e backend, em
-          aplicações mobile e web, com foco em React Native, JavaScript e
-          CSS. Entrego soluções digitais de alta performance com
-          ênfase na experiência do usuário.
-        </p>
-        <p>
-          Apaixonada por aprendizado contínuo, sou fluente em espanhol, inglês e
-          português, colaborando com equipes internacionais de forma eficaz.
-        </p>
-        <p>
-          Confira meus tutoriais e conteúdos sobre desenvolvimento de software
-          no YouTube.
-        </p>
-        <div class="about-social-container">
-          <a
-            href="https://www.youtube.com/@luciaprograma"
-            class="btn-social-main"
-            target="_blank"
-          >
-            <i class="fab fa-youtube"></i> YouTube
-          </a>
+      <section id="fullstack-projects" class="projects">
+        <h2>Aplicações Full Stack</h2>
+        <div class="project-cards">
+          <div class="project-card">
+            <img src="img/fullstack.jpg" alt="Travel App" />
+            <p class="proyects-paragraph">
+              Travel App: sistema full-stack completo construído com Laravel
+              (backend) e React (frontend) usando Vite, PostgreSQL e serviços
+              AWS. Permite registrar usuários, verificar email, gerenciar
+              perfis, registrar excursões e enviar comprovantes de pagamento
+              para validação administrativa. Autenticação e segurança
+              implementadas com sessões e cookies do Sanctum.
+            </p>
+            <a
+              href="https://youtu.be/kT4YajQwiLw"
+              class="btn-common"
+              target="_blank"
+              >Ver Demo</a
+            >
+          </div>
         </div>
       </section>
 
-      <!-- BACKEND PROJECTS -->
       <section id="backend-projects" class="projects">
         <h2>Aplicações Backend</h2>
         <div class="project-cards">
           <div class="project-card">
             <img src="img/backend_logo.png" alt="Geo Edu" />
             <p class="proyects-paragraph">
-              Atualmente trabalho com desenvolvimento e manutenção de APIs e
-              lógica backend usando PHP (Laravel) e MySQL. Priorizo um código
-              limpo, escalável e eficiente no tratamento de dados. Utilizo o
-              Postman para testes e validações frequentes, garantindo
-              confiabilidade e integração adequada entre os sistemas.
+              Atualmente desenvolvo e mantenho APIs e lógica backend utilizando
+              PHP (Laravel) e MySQL. Priorizo código limpo, escalável e
+              eficiente no tratamento de dados, com testes e validações
+              frequentes usando Postman para garantir funcionalidade e
+              confiabilidade.
             </p>
-            <a href="https://lucias-pig-game.netlify.app/" class="btn-common"
+            <a href="https://geoeducacion.com.ar/" class="btn-common"
               >Ver Projeto</a
             >
           </div>
         </div>
       </section>
 
-      <!-- WEB PROJECTS -->
       <section id="web-proyects" class="projects">
         <h2>Aplicações Web</h2>
         <div class="project-cards">
           <div class="project-card">
             <img src="img/proactive_logo.png" alt="Pig Game" />
-            <p>
-              Pig Game: Jogo baseado em JavaScript com HTML e CSS para layout e
-              estilo, com foco em lógica, funções e interatividade.
+            <p class="proyects-paragraph">
+              Pig Game: jogo desenvolvido em JavaScript com HTML e CSS, focado
+              em lógica, funções e interatividade.
             </p>
-            <a href="https://lucias-pig-game.netlify.app/" class="btn-project"
+            <a href="https://lucias-pig-game.netlify.app/" class="btn-common"
               >Ver Online</a
             >
           </div>
           <div class="project-card">
             <img src="img/detail_logo.png" alt="Guess the Number" />
-            <p>
-              Guess the Number: Jogo desenvolvido em JavaScript, utilizando HTML
-              e CSS para estrutura e design. Destaque para geração aleatória,
-              entrada do usuário e resposta dinâmica.
+            <p class="proyects-paragraph">
+              Guess the Number: jogo em JavaScript usando HTML e CSS, com
+              destaque para geração de números aleatórios, entrada do usuário e
+              feedback interativo.
             </p>
-            <a href="https://guessthesecretnum.netlify.app/" class="btn-project"
+            <a href="https://guessthesecretnum.netlify.app/" class="btn-common"
               >Ver Online</a
             >
           </div>
           <div class="project-card">
             <img src="img/creativity_logo.png" alt="Guess the Letter" />
-            <p>
-              Jogo interativo criado com JavaScript, HTML e CSS, desafiando o
-              usuário a identificar letras cursivas. Enfatiza manipulação de
-              eventos e responsividade da interface.
+            <p class="proyects-paragraph">
+              Jogo interativo em JavaScript, HTML e CSS que desafia o usuário a
+              identificar letras cursivas, com foco em manipulação de eventos e
+              responsividade da interface.
             </p>
             <a
               href="http://guessthecursiveletter.netlify.app/"
-              class="btn-project"
+              class="btn-common"
               >Ver Online</a
             >
           </div>
         </div>
       </section>
 
-      <!-- MOBILE PROJECTS -->
-      <section id="mobile-projects" class="projects">
-        <h2>Aplicações Mobile</h2>
-        <div class="project-cards">
-          <div class="project-card">
-            <img src="img/mobile_app1.png" alt="Aplicativo Mobile 1" />
-            <p>
-              Desenvolvido com React Native e Expo, este app demonstra
-              desenvolvimento mobile multiplataforma com JavaScript, com foco em
-              UI/UX e navegação fluida.
-            </p>
-            <a href="https://your-mobile-app1-link.com" class="btn-project">
-              Ver Projeto
-            </a>
-          </div>
-          <div class="project-card">
-            <img src="img/mobile_app2.png" alt="Aplicativo Mobile 2" />
-            <p>
-              Aplicativo mobile criado com React Native, integrando APIs
-              externas e design responsivo. Destaque para lógica em JavaScript e
-              fluxo de navegação.
-            </p>
-            <a href="https://your-mobile-app2-link.com" class="btn-project">
-              Ver Projeto
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- CONTATO -->
       <section id="contact" class="contact">
         <h2>Contato</h2>
-        <p>
-          Interessado(a) em colaborar ou saber mais sobre meus projetos? Fique à
-          vontade para entrar em contato!
+        <p class="shared-paragraph">
+          Interessado em colaborar ou conhecer meus projetos? Entre em contato
+          diretamente.
         </p>
         <div class="social-icons">
-          <a href="https://wa.me/542234557946" aria-label="WhatsApp">
-            <i class="fab fa-whatsapp"></i>
-          </a>
+          <a href="https://wa.me/542234557946" aria-label="WhatsApp"
+            ><i class="fab fa-whatsapp"></i
+          ></a>
           <a
             href="https://mail.google.com/mail/?view=cm&fs=1&to=luciaeguzman@gmail.com"
             aria-label="Gmail"
-          >
-            <i class="fab fa-google"></i>
-          </a>
-          <a href="https://www.youtube.com/@luciaprograma" aria-label="YouTube">
-            <i class="fab fa-youtube"></i>
-          </a>
+            ><i class="fab fa-google"></i
+          ></a>
+          <a href="https://www.youtube.com/@luciaprograma" aria-label="YouTube"
+            ><i class="fab fa-youtube"></i
+          ></a>
           <a
             href="https://www.linkedin.com/in/luciaguzmandev/"
             aria-label="LinkedIn"
-          >
-            <i class="fab fa-linkedin-in"></i>
-          </a>
-          <a href="https://github.com/luciaprograma" aria-label="GitHub">
-            <i class="fab fa-github"></i>
-          </a>
+            ><i class="fab fa-linkedin-in"></i
+          ></a>
+          <a href="https://github.com/luciaprograma" aria-label="GitHub"
+            ><i class="fab fa-github"></i
+          ></a>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="footer-content">
-        <div class="footer-columns">
-          <div class="footer-column">
-            <p>© 2025 Todos os direitos reservados</p>
-            <p>
-              <i class="fas fa-map-marker-alt"></i> Mar del Plata, Buenos Aires,
-              Argentina
-            </p>
-          </div>
-          <div class="footer-column">
-            <p><i class="fas fa-envelope"></i> luciaeguzman@gmail.com</p>
-            <p><i class="fab fa-whatsapp"></i> +54 223 455-7946</p>
-          </div>
-          <div class="footer-column">
-            <p><i class="fab fa-linkedin"></i> luciaguzmandev</p>
-            <p><i class="fab fa-github"></i> luciaprograma</p>
-          </div>
-          <div class="footer-column">
-            <p><i class="fab fa-youtube"></i> luciaprograma</p>
-          </div>
-        </div>
+        <p>© 2025 Todos os direitos reservados</p>
+        <p>
+          <i class="fas fa-map-marker-alt"></i> Mar del Plata, Buenos Aires,
+          Argentina
+        </p>
       </div>
     </footer>
 

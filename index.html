@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GHQGQ227YE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -83,7 +83,7 @@
       <!-- menu bar-->
       <nav class="menu-bar">
         <div class="menu-item">
-          <button class="menu-btn">RESUME</button>
+          <button class="menu-btn">My resume</button>
           <div class="submenu">
             <a href="cv/cv-en.html" target="_blank">Resume in English</a>
             <a href="cv/cv-es.html " target="_blank">CV en Español</a>
@@ -100,6 +100,7 @@
             <span>PT</span>
           </a>
         </div>
+
         <div class="menu-item">
           <button
             class="menu-btn"
@@ -107,28 +108,6 @@
           >
             GIT REPOSITORY
           </button>
-        </div>
-        <div class="menu-item">
-          <button class="menu-btn">CONTACT ME</button>
-          <div class="submenu">
-            <a href="https://wa.me/5492234557946">
-              <span class="icon-text"
-                ><i class="fab fa-whatsapp"></i>WhatsApp</span
-              >
-            </a>
-            <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=luciaeguzman@gmail.com"
-            >
-              <span class="icon-text"
-                ><i class="far fa-envelope"></i>Gmail</span
-              >
-            </a>
-            <a href="https://www.linkedin.com/in/luciaguzmandev">
-              <span class="icon-text"
-                ><i class="fab fa-linkedin"></i>LinkedIn</span
-              >
-            </a>
-          </div>
         </div>
       </nav>
     </header>
@@ -143,38 +122,48 @@
             <img src="img/profile_picture.png" alt="profile-picture" />
           </div>
           <p class="shared-paragraph">
-            Proactive and passionate developer specializing in mobile and web
-            applications. I turn complex ideas into seamless, user-centered
-            digital solutions.
+            Full stack developer working across frontend, backend, web, and
+            mobile development — specialized in React Native, JavaScript, CSS,
+            PHP, and MySQL. I build high-performance digital solutions with a
+            focus on user experience and scalable architecture.
           </p>
-          <a href="#web-proyects" class="btn-common">View My Projects</a>
+          <p class="shared-paragraph">
+            Passionate about continuous learning, fluent in Spanish, English,
+            and Portuguese. Check out my tutorials on my YouTube channel.
+          </p>
+          <a href="#fullstack-projects" class="btn-common">View My Projects</a>
+          <div class="about-social-container">
+            <a
+              href="https://www.youtube.com/@luciaprograma"
+              class="btn-common"
+              target="_blank"
+            >
+              <i class="fab fa-youtube"></i> YouTube
+            </a>
+          </div>
         </div>
       </section>
-      <!--ABOUT ME-->
-      <section class="about-me">
-        <h2>About Me</h2>
-        <p class="shared-paragraph">
-          Full stack developer working across frontend, backend, web, and
-          mobile development — specialized in React Native, JavaScript, CSS,
-          PHP, and MySQL. I build high-performance digital solutions with a
-          focus on user experience and scalable architecture.
-        </p>
-        <p class="shared-paragraph">
-          Passionate about continuous learning, I'm fluent in Spanish, English,
-          and Portuguese, collaborating effectively in international teams.
-        </p>
-        <p class="shared-paragraph">
-          Check out my tutorials and insights on software development on my
-          YouTube and Instagram channels.
-        </p>
-        <div class="about-social-container">
-          <a
-            href="https://www.youtube.com/@luciaprograma"
-            class="btn-common"
-            target="_blank"
-          >
-            <i class="fab fa-youtube"></i> YouTube
-          </a>
+      <section id="fullstack-projects" class="projects">
+        <h2>Full Stack Application</h2>
+        <div class="project-cards">
+          <div class="project-card">
+            <img src="img/fullstack.jpg" alt="Travel App" />
+            <p class="proyects-paragraph">
+              Travel App: complete full-stack system built with Laravel
+              (backend) and React (frontend) using Vite, PostgreSQL, and AWS
+              services. It enables users to register, verify their email,
+              manage profiles, register for excursions, and upload payment
+              receipts for admin validation. Authentication and security
+              implemented with Sanctum sessions and cookies.
+            </p>
+            <a
+              href="https://youtu.be/kT4YajQwiLw"
+              class="btn-common"
+              target="_blank"
+            >
+              Watch Demo
+            </a>
+          </div>
         </div>
       </section>
            <!--BACK END PROJECTS-->
@@ -186,11 +175,11 @@
             <p class="proyects-paragraph">
               Currently focused on developing and maintaining APIs and backend logic using PHP (Laravel) and MySQL. I emphasize clean, scalable code and efficient data handling, with consistent API testing and validation through Postman to ensure functionality and reliability across systems.
             </p>
-            <a href="https://lucias-pig-game.netlify.app/" class="btn-common"
+            <a href="https://geoeducacion.com.ar/" class="btn-common"
               >Live Demo</a
             >
           </div>
-          
+
           </div>
         </div>
       </section>
@@ -234,35 +223,7 @@
           </div>
         </div>
       </section>
-      <!-- MOBILE PROJECTS -->
-      <section id="mobile-projects" class="projects">
-        <h2>Mobile Applications</h2>
-        <div class="project-cards">
-          <div class="project-card">
-            <img src="img/mobile_app1.png" alt="Mobile App 1" />
-            <p class="proyects-paragraph">
-              Built using React Native and Expo, this app demonstrates
-              cross-platform mobile development with JavaScript, focused on
-              UI/UX and smooth navigation.
-            </p>
-            <a href="https://your-mobile-app1-link.com" class="btn-common">
-              View Project
-            </a>
-          </div>
-          <div class="project-card">
-            <img src="img/mobile_app2.png" alt="Mobile App 2" />
-            <p class="proyects-paragraph">
-              A mobile application created with React Native, integrating
-              external APIs and responsive design, showcasing JavaScript logic
-              and mobile user flows.
-            </p>
-            <a href="https://your-mobile-app2-link.com" class="btn-common">
-              View Project
-            </a>
-          </div>
-          <!-- more apps -->
-        </div>
-      </section>
+
       <section id="contact" class="contact">
         <h2>Contact</h2>
         <p class="shared-paragraph">
@@ -270,66 +231,41 @@
           free to get in touch!
         </p>
         <div class="social-icons">
-          <!-- WhatsApp Icon -->
           <a href="https://wa.me/542234557946" aria-label="WhatsApp">
             <i class="fab fa-whatsapp"></i>
           </a>
-          <!-- Gmail Icon -->
           <a
             href="https://mail.google.com/mail/?view=cm&fs=1&to=luciaeguzman@gmail.com"
             aria-label="Gmail"
           >
             <i class="fab fa-google"></i>
           </a>
-          <!-- YouTuve Icon -->
           <a href="https://www.youtube.com/@luciaprograma" aria-label="YouTube">
             <i class="fab fa-youtube"></i>
           </a>
-          <!-- Instagram Icon -->
           <a
             href="https://www.linkedin.com/in/luciaguzmandev/"
             aria-label="LinkedIn"
           >
             <i class="fab fa-linkedin-in"></i>
           </a>
-          <!-- LinkedIn Icon -->
           <a href="https://github.com/luciaprograma" aria-label="GitHub">
             <i class="fab fa-github"></i>
           </a>
-
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="footer-content">
-        <div class="footer-columns">
-          <div class="footer-column">
-            <p>© 2025 All Rights Reserved</p>
-            <p>
-              <i class="fas fa-map-marker-alt"></i> Mar del Plata, Buenos Aires,
-              Argentina
-            </p>
-          </div>
-
-          <div class="footer-column">
-            <p><i class="fas fa-envelope"></i> luciaeguzman@gmail.com</p>
-            <p><i class="fab fa-whatsapp"></i> +54 223 455-7946</p>
-          </div>
-
-          <div class="footer-column">
-            <p><i class="fab fa-linkedin"></i> luciaguzmandev</p>
-            <p><i class="fab fa-github"></i> luciaprograma</p>
-          </div>
-
-          <div class="footer-column">
-            
-            <p><i class="fab fa-youtube"></i> luciaprograma</p>
-          </div>
-        </div>
+        <p>© 2025 All Rights Reserved</p>
+        <p>
+          <i class="fas fa-map-marker-alt"></i> Mar del Plata, Buenos Aires,
+          Argentina
+        </p>
       </div>
     </footer>
 
     <script src="script.js"></script>
-  </body>
+  </body>
 </html>
