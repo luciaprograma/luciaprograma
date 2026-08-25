@@ -1,3 +1,5 @@
+﻿<!DOCTYPE html>
+<html lang="es">
 <!DOCTYPE html>
 <html lang="es">
   <head>
@@ -41,7 +43,7 @@
     <meta name="twitter:image" content="https://luciaguzman.com/img/profile_picture.png" />
 
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Source+Sans+Pro:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
@@ -50,218 +52,246 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
 
-    <!-- Structured data: Person -->
+    <!-- Structured data: Person + real production applications -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Lucia Guzman",
-      "alternateName": "Lucia Guzman Desarrolladora",
-      "url": "https://luciaguzman.com/index-es.html",
-      "image": "https://luciaguzman.com/img/profile_picture.png",
-      "jobTitle": "Desarrolladora Full Stack",
-      "description": "Desarrolladora Full Stack especializada en desarrollo web, mobile y backend con React Native, JavaScript, PHP (Laravel) y MySQL.",
-      "email": "mailto:luciaeguzman@gmail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Mar del Plata",
-        "addressRegion": "Buenos Aires",
-        "addressCountry": "AR"
-      },
-      "sameAs": [
-        "https://github.com/luciaprograma",
-        "https://www.linkedin.com/in/luciaguzmandev",
-        "https://www.youtube.com/@luciaprograma",
-        "https://www.instagram.com/luciaprograma/",
-        "https://wa.me/5492234557946"
-      ],
-      "knowsLanguage": ["en", "es", "pt"]
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://luciaguzman.com/#person",
+          "name": "Lucia Guzman",
+          "alternateName": "Lucia Guzman Desarrolladora",
+          "url": "https://luciaguzman.com/index-es.html",
+          "image": "https://luciaguzman.com/img/profile_picture.png",
+          "jobTitle": "Desarrolladora Full Stack",
+          "description": "Desarrolladora Full Stack especializada en desarrollo web, mobile y backend con React Native, JavaScript, PHP (Laravel) y MySQL.",
+          "email": "mailto:luciaprograma@gmail.com",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Mar del Plata",
+            "addressRegion": "Buenos Aires",
+            "addressCountry": "AR"
+          },
+          "sameAs": [
+            "https://github.com/luciaprograma",
+            "https://www.linkedin.com/in/luciaguzmandev",
+            "https://www.youtube.com/@luciaprograma",
+            "https://www.instagram.com/luciaprograma/",
+            "https://wa.me/5492234557946"
+          ],
+          "knowsLanguage": ["en", "es", "pt"],
+          "knowsAbout": [
+            "React Native",
+            "JavaScript",
+            "TypeScript",
+            "PHP",
+            "Laravel",
+            "MySQL",
+            "PostgreSQL",
+            "REST APIs",
+            "Sistemas en tiempo real",
+            "Integración de pagos"
+          ],
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Geoeducación (CONED)",
+            "url": "https://geoeducacion.com.ar/"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Fixelo",
+          "url": "https://fixelo.com.ar",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "description": "Marketplace de servicios con tres aplicaciones separadas (cliente, proveedor, administrador). Backend en Laravel con autenticación Sanctum, frontend en React con TypeScript y Vite. Notificaciones en tiempo real con Pusher y Laravel Reverb, mapas propios con MapLibre GL, pagos con MercadoPago, verificación de identidad de proveedores con Metamap.",
+          "creator": { "@id": "https://luciaguzman.com/#person" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "GY Travel",
+          "url": "https://gytravel.com.ar",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "description": "Plataforma y CMS para una agencia de viajes real, con paneles de administración para destinos, experiencias, viajes y cruceros, cada uno con su propia gestión de medios y precios. Backend en Laravel con Sanctum y AWS S3, frontend en React con TypeScript y Vite.",
+          "creator": { "@id": "https://luciaguzman.com/#person" }
+        }
+      ]
     }
     </script>
   </head>
   <body>
-    <header class="header">
-      <nav class="menu-bar">
-        <div class="menu-item">
-          <button class="menu-btn">Curriculum Vitae</button>
-          <div class="submenu">
-            <a href="cv/cv-en.html" target="_blank">CV en Inglés</a>
-            <a href="cv/cv-es.html" target="_blank">CV en Español</a>
+    <header class="site-header">
+      <nav class="nav">
+        <a href="#top" class="brand">Lucia Guzman</a>
+        <div class="nav-links">
+          <a href="#work">Proyectos</a>
+          <a href="#stack">Stack</a>
+          <a href="#contact">Contacto</a>
+        </div>
+        <div class="nav-right">
+          <div class="lang-switcher">
+            <a href="index.html" title="English"><img src="img/EN.png" alt="English" class="flag-img" /></a>
+            <a href="index-pt.html" title="Português"><img src="img/PT.png" alt="Português" class="flag-img" /></a>
           </div>
-        </div>
-
-        <div class="menu-item lang-switcher">
-          <a href="index.html" class="flag-link">
-            <img src="img/EN.png" alt="Inglés" class="flag-img" />
-            <span>EN</span>
-          </a>
-          <a href="index-pt.html" class="flag-link">
-            <img src="img/PT.png" alt="Portugués" class="flag-img" />
-            <span>PT</span>
-          </a>
-        </div>
-
-        <div class="menu-item">
-          <button
-            class="menu-btn"
-            onclick="window.open('https://github.com/luciaprograma')"
-          >
-            REPOSITORIO GIT
-          </button>
+          <div class="menu-item">
+            <button class="btn-ghost btn-resume">Curriculum Vitae</button>
+            <div class="submenu">
+              <a href="cv/cv-en.html" target="_blank">CV en Inglés</a>
+              <a href="cv/cv-es.html" target="_blank">CV en Español</a>
+            </div>
+          </div>
         </div>
       </nav>
     </header>
 
     <main>
-      <section class="hero">
-        <div class="hero-content">
-          <h1>Lucia Guzman</h1>
-          <p class="shared-paragraph">Mobile & Web App Developer</p>
-          <div class="profile_image">
-            <img src="img/profile_picture.png" alt="profile-picture" />
+      <section id="top" class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">Mar del Plata, Argentina · ES / EN / PT</p>
+          <h1>Desarrolladora Full Stack</h1>
+          <p class="lead">Desarrolladora full stack: trabajo en frontend y backend, en aplicaciones mobile y web, especializada en React Native, JavaScript, TypeScript, CSS, PHP, MySQL y PostgreSQL. Creo soluciones digitales de alto rendimiento enfocadas en experiencia de usuario y arquitectura escalable.</p>
+          <p class="sub">Actualmente desarrollo el frontend y backend de Fixelo (marketplace de servicios) y de GY Travel (plataforma para una agencia de viajes), dos productos en producción, además de las APIs backend de Geoeducación. Apasionada por el aprendizaje continuo, hablo español, inglés y portugués. Revisa mis tutoriales en mi canal de YouTube.</p>
+          <div class="hero-actions">
+            <a href="#work" class="btn-primary">Ver Mis Proyectos</a>
+            <a href="https://www.youtube.com/@luciaprograma" class="btn-ghost" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+            <a href="https://github.com/luciaprograma" class="btn-ghost" target="_blank"><i class="fab fa-github"></i> GitHub</a>
           </div>
-          <p class="shared-paragraph">
-            Desarrolladora full stack: trabajo en frontend y backend, en
-            aplicaciones mobile y web, especializada en React Native,
-            JavaScript, CSS, PHP y MySQL. Creo soluciones digitales de alto
-            rendimiento enfocadas en experiencia de usuario y arquitectura
-            escalable.
-          </p>
-          <p class="shared-paragraph">
-            Apasionada por el aprendizaje continuo, hablo español, inglés y
-            portugués. Revisa mis tutoriales en mi canal de YouTube.
-          </p>
-          <a href="#fullstack-projects" class="btn-common">Ver Mis Proyectos</a>
-          <div class="about-social-container">
-            <a
-              href="https://www.youtube.com/@luciaprograma"
-              class="btn-common"
-              target="_blank"
-            >
-              <i class="fab fa-youtube"></i> YouTube
-            </a>
+        </div>
+        <aside class="hero-side">
+          <div class="avatar"><img src="img/profile_picture.png" alt="Lucia Guzman" /></div>
+          <dl class="stats">
+            <div class="stat"><dt>En producción</dt><dd>2 productos</dd></div>
+            <div class="stat"><dt>APIs backend</dt><dd>Geoeducación</dd></div>
+            <div class="stat"><dt>Idiomas</dt><dd>ES / EN / PT</dd></div>
+            <div class="stat"><dt>Formación</dt><dd>Software Developer, 2021</dd></div>
+          </dl>
+        </aside>
+      </section>
+
+      <section id="work" class="work">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Proyectos seleccionados</h2>
+            <p class="kicker">Full stack · Backend</p>
+          </div>
+          <div class="cards">
+
+            <article class="card">
+              <div class="card-side">
+                <div class="logo-chip"><img src="img/fixelo_logo.png" alt="Fixelo" /></div>
+                <a href="https://fixelo.com.ar" class="btn-primary btn-sm" target="_blank">Ver sitio en vivo <i class="fas fa-arrow-right"></i></a>
+              </div>
+              <div class="card-body">
+                <div class="card-title"><h3>Fixelo</h3><span class="badge badge-prod">En producción</span></div>
+                <p>Marketplace de servicios con tres aplicaciones: cliente, proveedor y administrador, construidas con Laravel (backend) y React con TypeScript (frontend) usando Vite. Incluye notificaciones en tiempo real con Pusher y Laravel Reverb, mapas propios con MapLibre GL, pagos con MercadoPago y verificación de identidad de proveedores con Metamap. Autenticación con Sanctum.</p>
+                <div class="chips">
+              <span class="chip">Laravel</span>
+              <span class="chip">React + TS</span>
+              <span class="chip">Vite</span>
+              <span class="chip">Reverb / Pusher</span>
+              <span class="chip">MapLibre GL</span>
+              <span class="chip">MercadoPago</span>
+              <span class="chip">Metamap</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-side">
+                <div class="logo-chip"><img src="img/gytravel_logo.png" alt="GY Travel" /></div>
+                <a href="https://gytravel.com.ar" class="btn-primary btn-sm" target="_blank">Ver sitio en vivo <i class="fas fa-arrow-right"></i></a>
+              </div>
+              <div class="card-body">
+                <div class="card-title"><h3>GY Travel</h3><span class="badge badge-prod">En producción</span></div>
+                <p>Plataforma y CMS para una agencia de viajes real, con paneles de administración para destinos, experiencias, viajes y cruceros, cada uno con su propia gestión de medios y precios. Backend en Laravel con Sanctum y AWS S3, frontend en React con TypeScript y Vite.</p>
+                <div class="chips">
+              <span class="chip">Laravel</span>
+              <span class="chip">Sanctum</span>
+              <span class="chip">AWS S3</span>
+              <span class="chip">React + TS</span>
+              <span class="chip">Vite</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-side">
+                <div class="logo-chip"><img src="img/backend_logo.png" alt="Geoeducación (CONED)" /></div>
+                <a href="https://geoeducacion.com.ar/" class="btn-ghost btn-sm" target="_blank">Ver proyecto <i class="fas fa-arrow-right"></i></a>
+              </div>
+              <div class="card-body">
+                <div class="card-title"><h3>Geoeducación (CONED)</h3><span class="badge">Backend</span></div>
+                <p>Desde marzo de 2025 desarrollo y mantengo APIs y lógica backend usando PHP (Laravel) y MySQL para un sistema escolar en producción. Priorizo código limpio, escalable y eficiente, con pruebas y validaciones constantes a través de Postman para asegurar funcionalidad y confiabilidad.</p>
+                <div class="chips">
+              <span class="chip">PHP / Laravel</span>
+              <span class="chip">MySQL</span>
+              <span class="chip">REST APIs</span>
+              <span class="chip">Postman</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card-wip">
+              <div class="card-side">
+                <div class="logo-chip logo-chip-text">EDLL</div>
+                <p class="soon">Link próximamente</p>
+              </div>
+              <div class="card-body">
+                <div class="card-title"><h3>EDLL</h3><span class="badge badge-wip">En desarrollo</span></div>
+                <p>Plataforma educativa de materiales didácticos: catálogo y taxonomía de temas, carga masiva de materiales, cola de verificación de pagos y reportes de ventas en el panel de administración. Backend en Laravel con MySQL, frontend en React con TypeScript y Vite. Todavía no está en producción.</p>
+                <div class="chips">
+              <span class="chip">Laravel</span>
+              <span class="chip">MySQL</span>
+              <span class="chip">React + TS</span>
+              <span class="chip">Vite</span>
+                </div>
+              </div>
+            </article>
+
           </div>
         </div>
       </section>
 
-      <section id="fullstack-projects" class="projects">
-        <h2>Aplicaciones Full Stack</h2>
-        <div class="project-cards">
-          <div class="project-card">
-            <img src="img/fullstack.jpg" alt="Travel App" />
-            <p class="proyects-paragraph">
-              Travel App: sistema full-stack completo construido con Laravel
-              (backend) y React (frontend) usando Vite, PostgreSQL y servicios
-              de AWS. Permite registrar usuarios, verificar correo electrónico,
-              gestionar perfiles, registrarse en excursiones y subir recibos de
-              pago para validación administrativa. Autenticación y seguridad
-              implementadas con sesiones y cookies de Sanctum.
-            </p>
-            <a
-              href="https://youtu.be/FxwP4XFDQlE"
-              class="btn-common"
-              target="_blank"
-              >Ver Demo</a
-            >
+      <section id="stack" class="stack">
+        <h2>Stack</h2>
+        <div class="stack-cols">
+          <div>
+            <p class="col-label">Frontend</p>
+            <ul><li>React · TypeScript</li><li>JavaScript · Vite</li><li>React Native</li><li>HTML · CSS</li></ul>
           </div>
-        </div>
-      </section>
-
-      <section id="backend-projects" class="projects">
-        <h2>Aplicaciones Backend</h2>
-        <div class="project-cards">
-          <div class="project-card">
-            <img src="img/backend_logo.png" alt="Geo Edu" />
-            <p class="proyects-paragraph">
-              Actualmente desarrollo y mantengo APIs y lógica backend usando PHP
-              (Laravel) y MySQL. Priorizo código limpio, escalable y eficiente,
-              con pruebas y validaciones constantes a través de Postman para
-              asegurar funcionalidad y confiabilidad.
-            </p>
-            <a href="https://geoeducacion.com.ar/" class="btn-common"
-              >Ver Proyecto</a
-            >
+          <div>
+            <p class="col-label">Backend</p>
+            <ul><li>PHP · Laravel</li><li>MySQL · PostgreSQL</li><li>REST APIs · Sanctum</li><li>Sistemas en tiempo real</li></ul>
           </div>
-        </div>
-      </section>
-
-      <section id="web-proyects" class="projects">
-        <h2>Aplicaciones Web</h2>
-        <div class="project-cards">
-          <div class="project-card">
-            <img src="img/proactive_logo.png" alt="Pig Game" />
-            <p class="proyects-paragraph">
-              Pig Game: juego desarrollado en JavaScript con HTML y CSS,
-              centrado en lógica, funciones e interactividad.
-            </p>
-            <a href="https://lucias-pig-game.netlify.app/" class="btn-common"
-              >Ver Online</a
-            >
-          </div>
-          <div class="project-card">
-            <img src="img/detail_logo.png" alt="Guess the Number" />
-            <p class="proyects-paragraph">
-              Guess the Number: juego en JavaScript con HTML y CSS, enfocado en
-              generación de números aleatorios, entrada del usuario y
-              retroalimentación interactiva.
-            </p>
-            <a href="https://guessthesecretnum.netlify.app/" class="btn-common"
-              >Ver Online</a
-            >
-          </div>
-          <div class="project-card">
-            <img src="img/creativity_logo.png" alt="Guess the Letter" />
-            <p class="proyects-paragraph">
-              Juego interactivo en JavaScript, HTML y CSS que reta a identificar
-              letras cursivas, enfocándose en eventos y responsividad de UI.
-            </p>
-            <a
-              href="http://guessthecursiveletter.netlify.app/"
-              class="btn-common"
-              >Ver Online</a
-            >
+          <div>
+            <p class="col-label">Herramientas</p>
+            <ul><li>Git · GitHub</li><li>Postman</li><li>AWS S3</li><li>Integración de pagos</li></ul>
           </div>
         </div>
       </section>
 
       <section id="contact" class="contact">
-        <h2>Contacto</h2>
-        <p class="shared-paragraph">
-          Interesado en colaborar o conocer mis proyectos? Contactame
-          directamente.
-        </p>
-        <div class="social-icons">
-          <a href="https://wa.me/542234557946" aria-label="WhatsApp"
-            ><i class="fab fa-whatsapp"></i
-          ></a>
-          <a
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=luciaeguzman@gmail.com"
-            aria-label="Gmail"
-            ><i class="fab fa-google"></i
-          ></a>
-          <a href="https://www.youtube.com/@luciaprograma" aria-label="YouTube"
-            ><i class="fab fa-youtube"></i
-          ></a>
-          <a
-            href="https://www.linkedin.com/in/luciaguzmandev/"
-            aria-label="LinkedIn"
-            ><i class="fab fa-linkedin-in"></i
-          ></a>
-          <a href="https://github.com/luciaprograma" aria-label="GitHub"
-            ><i class="fab fa-github"></i
-          ></a>
+        <div class="contact-wrap">
+          <div>
+            <h2>Contacto</h2>
+            <p>Interesado en colaborar o conocer mis proyectos? Contactame directamente.</p>
+          </div>
+          <div class="social-icons">
+            <a href="https://wa.me/542234557946" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=luciaprograma@gmail.com" aria-label="Gmail"><i class="fab fa-google"></i></a>
+            <a href="https://www.youtube.com/@luciaprograma" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.linkedin.com/in/luciaguzmandev/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/luciaprograma" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-content">
-        <p>© 2025 Todos los derechos reservados</p>
-        <p>
-          <i class="fas fa-map-marker-alt"></i> Mar del Plata, Buenos Aires,
-          Argentina
-        </p>
-      </div>
+      <span>© 2025 Lucia Guzman · Todos los derechos reservados</span>
+      <span><i class="fas fa-map-marker-alt"></i> Mar del Plata, Buenos Aires, Argentina</span>
     </footer>
 
     <script src="script.js"></script>

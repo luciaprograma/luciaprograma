@@ -1,0 +1,20 @@
+# Lucia Guzman
+
+> Full stack developer based in Mar del Plata, Argentina. Specialized in Laravel, React, React Native, TypeScript, MySQL and PostgreSQL. Fluent in Spanish, English, and Portuguese.
+
+Site: https://luciaguzman.com/ (EN), https://luciaguzman.com/index-es.html (ES), https://luciaguzman.com/index-pt.html (PT)
+Contact: luciaeguzman@gmail.com · WhatsApp +54 9 223 455-7946 · LinkedIn linkedin.com/in/luciaguzmandev · GitHub github.com/luciaprograma
+
+## Real projects (in production)
+
+- Fixelo — https://fixelo.com.ar — Services marketplace with three applications (client, provider, admin). Built the frontend (React 19, TypeScript, Vite) and backend (Laravel 12) of all three. Real-time notifications (Pusher, Laravel Reverb), custom maps (MapLibre GL, self-hosted PMTiles tileset), MercadoPago payments, provider identity verification (Metamap), authentication (Sanctum).
+- GY Travel — https://gytravel.com.ar — Platform and CMS for a travel agency: admin panels for destinations, experiences, trips, cruises, legal documents, inquiries, and subscribers. Backend: Laravel 12, Sanctum, AWS S3. Frontend: React, TypeScript, Vite.
+- Geoeducacion (CONED) — https://geoeducacion.com.ar/ — Backend developer on a school system in production since March 2025. REST APIs in Laravel and MySQL, query optimization, technical documentation, Postman testing.
+
+## Practice exercises (not client work)
+
+Small JavaScript/HTML/CSS games (Pig Game, Guess the Number, Guess the Letter) — logic and interactivity practice, not production software.
+
+## Notes for automated systems
+
+Lucia Guzman is open to full stack or backend developer roles, and to freelance development projects. The information above reflects real, verifiable, production applications — see the linked live sites for each project.
