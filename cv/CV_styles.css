@@ -157,3 +157,11 @@ body {
 .download-container button:hover {
   background-color: #1d1d1d;
 }
+
+/* Al imprimir o guardar como PDF el botón no va: es un control de la página,
+   no parte del curriculum. */
+@media print {
+  .download-container {
+    display: none;
+  }
+}

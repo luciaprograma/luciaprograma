@@ -7,6 +7,7 @@ Contact: luciaeguzman@gmail.com · WhatsApp +54 9 223 455-7946 · LinkedIn linke
 
 ## Real projects (in production)
 
+- Onyth — https://www.onyth.com.ar — Online store for baby and kids cotton clothing, built and delivered in three weeks. Catalog with variants by size, color, print, gender and age range, search, favorites, cart, checkout and orders with bank transfer receipts. Admin panel with an editable home (reorderable sections, category cards and featured products), per-variant stock control, roles and permissions, audit log, and two-factor authentication for admin access. Backend: Laravel 12 on PHP 8.4, PostgreSQL, Sanctum. Frontend: React 19, Vite.
 - Fixelo — https://fixelo.com.ar — Services marketplace with three applications (client, provider, admin). Built the frontend (React 19, TypeScript, Vite) and backend (Laravel 12) of all three. Real-time notifications (Pusher, Laravel Reverb), custom maps (MapLibre GL, self-hosted PMTiles tileset), MercadoPago payments, provider identity verification (Metamap), authentication (Sanctum).
 - GY Travel — https://gytravel.com.ar — Platform and CMS for a travel agency: admin panels for destinations, experiences, trips, cruises, legal documents, inquiries, and subscribers. Backend: Laravel 12, Sanctum, AWS S3. Frontend: React, TypeScript, Vite.
 - Geoeducacion (CONED) — https://geoeducacion.com.ar/ — Backend developer on a school system in production since March 2025. REST APIs in Laravel and MySQL, query optimization, technical documentation, Postman testing.

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Loaded here, blocking, and NOT deferred, on purpose.
+         story.js is what adds the js-anim class, and js-anim is what lets the
+         CSS hide a block before revealing it. So the animation exists only if
+         this file actually arrived and ran: if it 404s, is blocked, or the
+         page is opened without it, the class is never added and the whole
+         story renders plainly. Blocking in <head> means the class lands
+         before the first paint, so nothing flashes on the way in. -->
+    <script src="story.js"></script>
+
+    <title>Lucia Guzman — Six Chapters | From Primary Teacher to Backend Architect</title>
+    <meta name="description" content="The story of Lucia Guzman, full stack developer in Mar del Plata, Argentina: from eleven years teaching primary school to designing Laravel and PostgreSQL architectures in production. Six chapters on requirements gathering, SRP, SQL injection, repository contracts, CSRF, rate limiting, full-text search and SEO." />
+    <meta name="keywords" content="Lucia Guzman, Full Stack Developer, Backend Architect, Laravel, PostgreSQL, PHP, React, TypeScript, repository pattern, SRP, SQL injection, CSRF, rate limiting, full-text search, REST API, Mar del Plata, Argentina" />
+    <meta name="author" content="Lucia Guzman" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://luciaguzman.com/story.html" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://luciaguzman.com/story.html" />
+    <meta property="og:title" content="Lucia Guzman — Six Chapters | From Primary Teacher to Backend Architect" />
+    <meta property="og:description" content="Eleven years teaching. Thirty days to learn PostgreSQL, SRP and SQL injection. Three production architectures designed end to end. Six chapters." />
+    <meta property="og:image" content="https://luciaguzman.com/img/profile_picture.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="story.css" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": "https://luciaguzman.com/story.html",
+      "name": "Lucia Guzman — Six Chapters",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Lucia Guzman",
+        "url": "https://luciaguzman.com/",
+        "jobTitle": "Full Stack Developer",
+        "email": "mailto:luciaprograma@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mar del Plata",
+          "addressRegion": "Buenos Aires",
+          "addressCountry": "AR"
+        },
+        "alumniOf": "Instituto Superior de Estudios Tecnicos",
+        "knowsLanguage": ["es", "en", "pt"],
+        "knowsAbout": [
+          "Laravel", "PHP", "PostgreSQL", "MySQL", "React", "TypeScript",
+          "Repository pattern", "Single Responsibility Principle", "SQL injection prevention",
+          "CSRF protection", "Rate limiting", "Full-text search", "REST API design"
+        ],
+        "sameAs": [
+          "https://github.com/luciaprograma",
+          "https://www.linkedin.com/in/luciaguzmandev",
+          "https://www.youtube.com/@luciaprograma"
+        ]
+      }
+    }
+    </script>
+  </head>
+
+  <body>
+    <!-- ============================================================ BAR -->
+    <header class="bar" id="bar">
+      <a href="#top" class="bar-brand">Lucia Guzman</a>
+      <nav class="bar-nav" id="barNav">
+        <a href="#ch1">01</a>
+        <a href="#ch2">02</a>
+        <a href="#ch3">03</a>
+        <a href="#ch4">04</a>
+        <a href="#ch5">05</a>
+        <a href="#ch6">06</a>
+      </nav>
+      <span class="bar-spacer"></span>
+      <span class="bar-langs">
+        <a href="index-es.html" title="Espanol"><img src="img/ES.png" alt="Espanol" /></a>
+        <a href="index-pt.html" title="Portugues"><img src="img/PT.png" alt="Portugues" /></a>
+      </span>
+      <a href="cv/cv-en.html" class="bar-cta">Resume</a>
+    </header>
+
+    <nav class="rail" id="rail" aria-label="Chapter progress">
+      <button type="button" data-go="#top" aria-label="Title"></button>
+      <button type="button" data-go="#ch1" aria-label="Chapter 1"></button>
+      <button type="button" data-go="#ch2" aria-label="Chapter 2"></button>
+      <button type="button" data-go="#ch3" aria-label="Chapter 3"></button>
+      <button type="button" data-go="#ch4" aria-label="Chapter 4"></button>
+      <button type="button" data-go="#ch5" aria-label="Chapter 5"></button>
+      <button type="button" data-go="#ch6" aria-label="Chapter 6"></button>
+    </nav>
+
+    <main>
+      <!-- ================================================== TITLE CARD -->
+      <section class="title-card" id="top">
+        <p class="series-tag reveal">A developer in six chapters</p>
+        <h1 class="reveal" data-delay="1">From the<br />classroom to<br />production.</h1>
+        <p class="logline reveal" data-delay="2">
+          Eleven years teaching primary school. Thirty days to learn PostgreSQL,
+          SRP and SQL injection. Three production architectures designed end to end.
+        </p>
+        <p class="title-meta reveal" data-delay="3">
+          <span>Six chapters</span><span>Mar del Plata, Argentina</span><span>ES / EN / PT</span>
+        </p>
+        <div class="title-actions reveal" data-delay="4">
+          <a href="#ch1" class="btn btn-play"><i class="fas fa-play"></i> Start from chapter one</a>
+          <a href="#dossier" class="btn btn-ghost">Skip to the resume</a>
+        </div>
+      </section>
+
+      <!-- ================================================ EPISODE INDEX -->
+      <section class="index-strip">
+        <div class="index-inner">
+          <p class="index-head reveal">Chapters</p>
+          <div class="index-grid">
+            <a class="ep-card reveal" href="#ch1">
+              <span class="n">Chapter 01 &middot; 2014</span>
+              <h3>Requirements Gathering Before I Knew Its Name</h3>
+              <p>Eleven years in a primary classroom, doing the job I would later find in a specification document.</p>
+            </a>
+            <a class="ep-card reveal" data-delay="1" href="#ch2">
+              <span class="n">Chapter 02 &middot; 2025</span>
+              <h3>The Month I Learned PostgreSQL, SRP and SQL Injection</h3>
+              <p>A production system, a language I had never written, and thirty days before I was the backend.</p>
+            </a>
+            <a class="ep-card reveal" data-delay="2" href="#ch3">
+              <span class="n">Chapter 03 &middot; 2025</span>
+              <h3>Alone With a Blank Schema: Contracts, Repositories, Services</h3>
+              <p>Three platforms whose architecture nobody handed me. I had to decide what every layer was for.</p>
+            </a>
+            <a class="ep-card reveal" data-delay="3" href="#ch4">
+              <span class="n">Chapter 04</span>
+              <h3>The Bugs That Only Exist in Production</h3>
+              <p>A CSRF cookie that belonged to another app. A rate limiter counting the wrong thing. Photos of someone's home.</p>
+            </a>
+            <a class="ep-card reveal" data-delay="4" href="#ch5">
+              <span class="n">Chapter 05</span>
+              <h3>Full-Text Search, Sitemaps and the Price of Being Found</h3>
+              <p>Software nobody can find is software nobody buys. Also: what each decision costs per month.</p>
+            </a>
+            <a class="ep-card reveal" data-delay="4" href="#ch6">
+              <span class="n">Chapter 06</span>
+              <h3>End Credits: What I Bring to Your Team</h3>
+              <p>The offer, and the resume underneath it.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================== CHAPTER 1 -->
+      <section class="chapter" id="ch1">
+        <span class="watermark" aria-hidden="true">01</span>
+        <div class="chapter-inner">
+          <div>
+            <p class="chapter-eyebrow reveal">
+              <span>Chapter One</span><span class="years">2014 &mdash; present</span>
+            </p>
+            <h2 class="reveal" data-delay="1">Requirements Gathering Before I Knew Its Name</h2>
+            <p class="hook reveal" data-delay="2">
+              Thirty children. Thirty different states. All at the same time, every day, for eleven years.
+            </p>
+            <div class="scene reveal" data-delay="3">
+              <p>
+                My job was to take something hard and hand it to someone who did not
+                yet have the words for it. Not once &mdash; thirty times over, each
+                one starting from a different place. And before any of it, I planned
+                the year <strong>backwards</strong>: from where we had to end up, to
+                where we stood on day one.
+              </p>
+              <p>
+                Before the classroom there were two years behind a counter at
+                McDonald's and a retail floor at Cheeky. Service under pressure,
+                with a queue watching.
+              </p>
+              <p>
+                Nobody told me this was engineering. Then I read my first
+                requirements document and recognised the work immediately.
+              </p>
+            </div>
+          </div>
+          <aside class="panels reveal" data-delay="2">
+            <div class="value">
+              <h4>What this gives your team</h4>
+              <ul>
+                <li>I get the real requirement out of a client who is describing a symptom. That is a teaching skill before it is an analyst's.</li>
+                <li>Documentation someone can actually follow &mdash; a decade of writing for people who could not ask me a follow-up question later.</li>
+                <li>I design backwards from the outcome, not forwards from whichever feature is easiest to start.</li>
+              </ul>
+              <div class="chips">
+                <span class="chip">11 years teaching</span>
+                <span class="chip">Primary Teaching Degree</span>
+                <span class="chip">ES / EN / PT</span>
+              </div>
+            </div>
+            <div class="value problems">
+              <h4>Problems I can take on</h4>
+              <ul>
+                <li>The client cannot explain what they want, and the scope changes every week.</li>
+                <li>Nobody here writes documentation another person can actually work from.</li>
+                <li>We keep shipping features and losing sight of what the product was for.</li>
+                <li>We need someone who can talk to non-technical people without losing them.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+        <nav class="chapter-nav">
+          <a href="#top"><i class="fas fa-arrow-left"></i> Title</a>
+          <a href="#ch2">Chapter 02 <i class="fas fa-arrow-right"></i></a>
+        </nav>
+      </section>
+
+      <!-- ====================================================== CHAPTER 2 -->
+      <section class="chapter" id="ch2">
+        <span class="watermark" aria-hidden="true">02</span>
+        <div class="chapter-inner">
+          <div>
+            <p class="chapter-eyebrow reveal">
+              <span>Chapter Two</span><span class="years">March 2025</span>
+            </p>
+            <h2 class="reveal" data-delay="1">The Month I Learned PostgreSQL, SRP and SQL Injection &mdash; and Became the Backend</h2>
+            <p class="hook reveal" data-delay="2">
+              I arrived not knowing the language. Thirty days later the backend was mine.
+            </p>
+            <div class="scene reveal" data-delay="3">
+              <p>
+                My first job as a developer was a school system already running in
+                production, written in a language I had never used. I did not know
+                what an architecture layer was. I had never heard of the single
+                responsibility principle, or SQL injection, or PostgreSQL. I learned
+                all of it in under a month, because the system did not stop for me.
+              </p>
+              <p>
+                Then I was the only backend developer left. The exam-board
+                scheduling module was not handed to me as a specification &mdash;
+                <strong>there was no specification</strong>. I decided which tables
+                related to which, and why, and then I built it.
+              </p>
+              <p>
+                That is also where I learned to test an API in Postman, to point my
+                own database at the testing environment, and to write documentation
+                someone else would have to work from.
+              </p>
+            </div>
+          </div>
+          <aside class="panels reveal" data-delay="2">
+            <div class="value">
+              <h4>What this gives your team</h4>
+              <ul>
+                <li>I become productive in an unfamiliar stack in weeks, not quarters. It is measured, not claimed.</li>
+                <li>I can be the only person holding a production system, and it stays up.</li>
+                <li>I write the specification when there isn't one. That is the expensive part of the work, and most developers wait for somebody else to do it.</li>
+              </ul>
+              <div class="chips">
+                <span class="chip">Laravel</span>
+                <span class="chip">PHP</span>
+                <span class="chip">MySQL</span>
+                <span class="chip">PostgreSQL</span>
+                <span class="chip">Postman</span>
+                <span class="chip">REST APIs</span>
+              </div>
+            </div>
+            <div class="value problems">
+              <h4>Problems I can take on</h4>
+              <ul>
+                <li>Our only backend developer is leaving and nobody else knows the system.</li>
+                <li>We need somebody productive in a stack this team has never used.</li>
+                <li>There is no specification for this module and somebody has to decide the data model.</li>
+                <li>We inherited a codebase and nobody dares touch the database.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+        <nav class="chapter-nav">
+          <a href="#ch1"><i class="fas fa-arrow-left"></i> Chapter 01</a>
+          <a href="#ch3">Chapter 03 <i class="fas fa-arrow-right"></i></a>
+        </nav>
+      </section>
+
+      <!-- ====================================================== CHAPTER 3 -->
+      <section class="chapter" id="ch3">
+        <span class="watermark" aria-hidden="true">03</span>
+        <div class="chapter-inner">
+          <div>
+            <p class="chapter-eyebrow reveal">
+              <span>Chapter Three</span><span class="years">2025 &mdash; present</span>
+            </p>
+            <h2 class="reveal" data-delay="1">Alone With a Blank Schema: Contracts, Repositories, Services</h2>
+            <p class="hook reveal" data-delay="2">
+              Learning someone else's system is one job. Deciding your own is a different one.
+            </p>
+            <div class="scene reveal" data-delay="3">
+              <p>
+                Three platforms, three architectures, no senior to hand me the shape:
+                a services marketplace, the platform and CMS of a working travel
+                agency, and a marketplace for teaching materials.
+              </p>
+              <ul>
+                <li><strong>Contracts</strong> so the business logic depends on an interface, and the database underneath can change without rewriting it.</li>
+                <li><strong>Repositories</strong> so every query about one entity lives in one file instead of being scattered across controllers.</li>
+                <li><strong>Services</strong> so a business rule is written once and every entry point obeys the same version of it.</li>
+                <li><strong>A named exception per rule</strong> &mdash; twenty-one of them in one project &mdash; so support reads what happened instead of a stack trace.</li>
+              </ul>
+              <p>
+                None of that came from a course. I read how the platforms that had
+                already solved these problems solved them, and then decided what my
+                own case actually needed.
+              </p>
+            </div>
+          </div>
+          <aside class="panels reveal" data-delay="2">
+            <div class="value">
+              <h4>What this gives your team</h4>
+              <ul>
+                <li>Changing one business rule means changing one file, not hunting it through the codebase.</li>
+                <li>Errors arrive with names, so the person answering the ticket knows what broke.</li>
+                <li>I evaluate an architecture before adopting it. I do not copy a pattern because it is popular.</li>
+              </ul>
+              <div class="chips">
+                <span class="chip">Laravel 12</span>
+                <span class="chip">React + TypeScript</span>
+                <span class="chip">PostgreSQL</span>
+                <span class="chip">Sanctum</span>
+                <span class="chip">Repository pattern</span>
+                <span class="chip">SRP</span>
+              </div>
+            </div>
+            <div class="value problems">
+              <h4>Problems I can take on</h4>
+              <ul>
+                <li>The business logic is scattered across controllers and no change is safe.</li>
+                <li>Every new feature breaks two old ones.</li>
+                <li>We want to move off this database and the whole app is welded to it.</li>
+                <li>Support cannot tell what an error means without calling a developer.</li>
+                <li>We are starting a product from zero and need somebody to decide its shape.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+        <nav class="chapter-nav">
+          <a href="#ch2"><i class="fas fa-arrow-left"></i> Chapter 02</a>
+          <a href="#ch4">Chapter 04 <i class="fas fa-arrow-right"></i></a>
+        </nav>
+      </section>
+
+      <!-- ====================================================== CHAPTER 4 -->
+      <section class="chapter" id="ch4">
+        <span class="watermark" aria-hidden="true">04</span>
+        <div class="chapter-inner">
+          <div>
+            <p class="chapter-eyebrow reveal">
+              <span>Chapter Four</span><span class="years">Security &amp; debugging</span>
+            </p>
+            <h2 class="reveal" data-delay="1">The Bugs That Only Exist in Production: CSRF Collisions, Rate Limits, Signed URLs</h2>
+            <p class="hook reveal" data-delay="2">
+              This is the work that only becomes visible when it is missing.
+            </p>
+            <div class="scene reveal" data-delay="3">
+              <ul>
+                <li>
+                  <strong>A cookie that belonged to another app.</strong> Three
+                  applications on one host were overwriting each other's CSRF
+                  cookie &mdash; cookies are separated by host, not by port. The
+                  browser keeps the last one written, so the other app receives a
+                  token from a session that is not its own and answers 419. I gave
+                  the cookie its own name.
+                </li>
+                <li>
+                  <strong>A rate limiter counting the wrong thing.</strong> Limits
+                  declared route by route shared a single counter for visitors
+                  without a session, because the framework builds the key from host
+                  and IP and leaves the route out. One page load burned ten hits and
+                  the first real request came back rejected. Named limiters fixed it:
+                  the name is hashed into the key, so they are isolated by definition.
+                </li>
+                <li>
+                  <strong>Photos of the inside of someone's home.</strong> Attached
+                  to a request that carries an address. Private bucket, signed URL
+                  with a short life, issued only after authentication and permissions
+                  have passed, and never written to a log.
+                </li>
+              </ul>
+              <p>
+                I also write down what I decided <strong>not</strong> to do, and why,
+                so nobody undoes it later by accident.
+              </p>
+            </div>
+          </div>
+          <aside class="panels reveal" data-delay="2">
+            <div class="value">
+              <h4>What this gives your team</h4>
+              <ul>
+                <li>I find the class of bug that reproduces only in production, where it costs the most.</li>
+                <li>I treat user data as something that can hurt a person, not as rows in a table.</li>
+                <li>Decisions are documented with their reasoning, including the ones against.</li>
+              </ul>
+              <div class="chips">
+                <span class="chip">CSRF</span>
+                <span class="chip">Rate limiting</span>
+                <span class="chip">Presigned URLs</span>
+                <span class="chip">Security headers</span>
+                <span class="chip">SQL injection</span>
+                <span class="chip">Route protection</span>
+              </div>
+            </div>
+            <div class="value problems">
+              <h4>Problems I can take on</h4>
+              <ul>
+                <li>It works on our machines and fails in production, and nobody can reproduce it.</li>
+                <li>Users are randomly logged out, or get a 419, and we have no idea why.</li>
+                <li>We store documents and photos that belong to our users and nobody has checked who can actually reach them.</li>
+                <li>We are about to go live and no one has audited this before launch.</li>
+                <li>Somebody is hammering our forms and our limits are not stopping it.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+        <nav class="chapter-nav">
+          <a href="#ch3"><i class="fas fa-arrow-left"></i> Chapter 03</a>
+          <a href="#ch5">Chapter 05 <i class="fas fa-arrow-right"></i></a>
+        </nav>
+      </section>
+
+      <!-- ====================================================== CHAPTER 5 -->
+      <section class="chapter" id="ch5">
+        <span class="watermark" aria-hidden="true">05</span>
+        <div class="chapter-inner">
+          <div>
+            <p class="chapter-eyebrow reveal">
+              <span>Chapter Five</span><span class="years">Visibility, cost, law</span>
+            </p>
+            <h2 class="reveal" data-delay="1">Full-Text Search, Sitemaps and the Price of Being Found</h2>
+            <p class="hook reveal" data-delay="2">
+              Software nobody can find is software nobody buys.
+            </p>
+            <div class="scene reveal" data-delay="3">
+              <p>
+                <strong>Search that actually finds.</strong> Full-text search in
+                PostgreSQL over a precomputed word index, combined with similarity
+                matching for typos and accent folding for Spanish, ranked by
+                relevance rather than by whatever the database returns first.
+              </p>
+              <p>
+                <strong>A site machines can read.</strong> A sitemap generated from
+                the same repositories that already decide what is published &mdash;
+                so the rule lives in one place &mdash; plus structured data, so a
+                product shows its price directly in a search result.
+              </p>
+              <p>
+                <strong>Decisions with a price tag.</strong> Static hosting chosen
+                for its commercial-use terms, self-hosted map tiles instead of
+                paying per view, files served from the edge instead of through the
+                application so the bandwidth is paid once instead of twice.
+              </p>
+              <p>
+                <strong>And the ground it stands on.</strong> Trademark filed and
+                cleared, terms of service versioned in the database with their
+                revision history, and the local regulation the product has to live
+                inside &mdash; checked before launch, not after a letter arrives.
+              </p>
+            </div>
+          </div>
+          <aside class="panels reveal" data-delay="2">
+            <div class="value">
+              <h4>What this gives your team</h4>
+              <ul>
+                <li>I build products that can be found, not only products that work.</li>
+                <li>I know what each architectural choice costs per month, and I choose accordingly.</li>
+                <li>I check the legal ground before the product is live. Most developers find out afterwards.</li>
+              </ul>
+              <div class="chips">
+                <span class="chip">Full-text search</span>
+                <span class="chip">ts_rank</span>
+                <span class="chip">Database indexing</span>
+                <span class="chip">JSON-LD</span>
+                <span class="chip">Sitemaps</span>
+                <span class="chip">Cost engineering</span>
+              </div>
+            </div>
+            <div class="value problems">
+              <h4>Problems I can take on</h4>
+              <ul>
+                <li>Our search returns nothing if the user makes a typo or drops an accent.</li>
+                <li>Some pages take seconds to load and we do not know which query is doing it.</li>
+                <li>Google does not index our catalogue, and our products never show a price in the results.</li>
+                <li>Our cloud bill keeps growing and nobody can point to the decision that caused it.</li>
+                <li>We are launching in a market with rules we have not read.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+        <nav class="chapter-nav">
+          <a href="#ch4"><i class="fas fa-arrow-left"></i> Chapter 04</a>
+          <a href="#ch6">Chapter 06 <i class="fas fa-arrow-right"></i></a>
+        </nav>
+      </section>
+
+      <!-- ====================================================== CHAPTER 6 -->
+      <section class="chapter" id="ch6">
+        <span class="watermark" aria-hidden="true">06</span>
+        <div class="chapter-inner">
+          <div>
+            <p class="chapter-eyebrow reveal">
+              <span>Chapter Six</span><span class="years">The offer</span>
+            </p>
+            <h2 class="reveal" data-delay="1">End Credits: What I Bring to Your Team</h2>
+            <p class="hook reveal" data-delay="2">
+              I arrive not knowing, and I become the person responsible. It has happened twice.
+            </p>
+            <div class="scene reveal" data-delay="3">
+              <p>
+                Once with somebody else's system, in a language I had never written.
+                Then again with three of my own, where there was nothing to inherit
+                and every layer had to be argued for.
+              </p>
+              <p>
+                I am hard to satisfy about three things in particular: whether user
+                data can be reached by someone it does not belong to, whether a table
+                will still be correct at a hundred times its current size, and whether
+                a search returns what the person actually asked for.
+              </p>
+              <p>
+                What you are hiring is the thirty days &mdash; the part where I do not
+                know yet, and get there anyway.
+              </p>
+            </div>
+          </div>
+          <aside class="panels reveal" data-delay="2">
+            <div class="value">
+              <h4>Open to</h4>
+              <ul>
+                <li>Full stack or backend roles, on site in Mar del Plata or remote.</li>
+                <li>Freelance product work: architecture, APIs, database design, search.</li>
+                <li>Work in Spanish, English or Portuguese.</li>
+              </ul>
+              <div class="chips">
+                <span class="chip">luciaprograma@gmail.com</span>
+              </div>
+            </div>
+            <div class="value problems">
+              <h4>The sentence I want to hear</h4>
+              <ul>
+                <li>We have a problem nobody here has solved before.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+        <nav class="chapter-nav">
+          <a href="#ch5"><i class="fas fa-arrow-left"></i> Chapter 05</a>
+          <a href="#dossier">The resume <i class="fas fa-arrow-right"></i></a>
+        </nav>
+      </section>
+
+      <!-- ======================================================== DOSSIER -->
+      <section class="dossier" id="dossier">
+        <div class="dossier-inner">
+          <h2 class="reveal">The resume, in the usual shape</h2>
+          <p class="dek reveal" data-delay="1">
+            Everything above, in the format a hiring system expects.
+          </p>
+
+          <div class="cv-grid">
+            <div class="cv-block reveal">
+              <h3>Experience</h3>
+
+              <div class="job">
+                <p class="role">Backend Developer &mdash; Geoeducacion (CONED)</p>
+                <p class="meta">March 2025 &mdash; present &middot; Mar del Plata</p>
+                <p>
+                  Joined a school system already in production, in an unfamiliar
+                  language, and learned architecture layers, SRP, SQL injection
+                  prevention and PostgreSQL within the first month. Became sole
+                  backend developer. Designed and built the exam-board scheduling
+                  module from scratch, defining the table relationships myself with
+                  no existing specification. REST APIs in Laravel and MySQL, query
+                  optimisation, Postman testing against a dedicated test database,
+                  and technical documentation.
+                </p>
+              </div>
+
+              <div class="job">
+                <p class="role">Full Stack Developer &mdash; Fixelo</p>
+                <p class="meta">2025 &mdash; present &middot; fixelo.com.ar &middot; In production</p>
+                <p>
+                  Services marketplace for Argentina. Designed the full architecture
+                  across three applications (client, provider, admin): Laravel 12
+                  backends with Sanctum, React and TypeScript frontends, a dedicated
+                  WebSocket server, PostgreSQL full-text search with relevance
+                  ranking, self-hosted map tiles, MercadoPago payments and identity
+                  verification. Ran a pre-deployment security audit across all repos.
+                </p>
+              </div>
+
+              <div class="job">
+                <p class="role">Full Stack Developer &mdash; GY Travel</p>
+                <p class="meta">2025 &mdash; present &middot; gytravel.com.ar &middot; In production</p>
+                <p>
+                  Platform and CMS for a working travel agency: admin panels for
+                  destinations, trips, cruises, experiences, legal documents,
+                  inquiries and subscribers. Laravel 12 with contracts, DTOs, enums
+                  and policies, React and TypeScript frontend, generated sitemap and
+                  structured data, layered rate limiting.
+                </p>
+              </div>
+
+              <div class="job">
+                <p class="role">Full Stack Developer &mdash; EDLL</p>
+                <p class="meta">2026 &mdash; present &middot; In development</p>
+                <p>
+                  Marketplace for teaching materials: catalogue and tag taxonomy,
+                  bulk uploads, payment verification queue, sales reporting.
+                  Controller / Service / Repository layers with twenty repository
+                  contracts and twenty-one named domain exceptions.
+                </p>
+              </div>
+
+              <div class="job">
+                <p class="role">Primary School Teacher &mdash; Escuela Nueva Pompeya</p>
+                <p class="meta">2014 &mdash; present</p>
+                <p>
+                  Classroom teaching, project coordination and individual student
+                  support. Author of maths and science teaching materials.
+                </p>
+              </div>
+
+              <div class="job">
+                <p class="role">Technical Content Creator</p>
+                <p class="meta">2022 &mdash; present &middot; YouTube @luciaprograma</p>
+                <p>Programming tutorials and classes in Spanish, English and Portuguese.</p>
+              </div>
+            </div>
+
+            <div class="cv-block reveal" data-delay="1">
+              <h3>Education</h3>
+              <div class="job">
+                <p class="role">Application Developer &mdash; Systems Analyst</p>
+                <p class="meta">Instituto Superior de Estudios Tecnicos &middot; 2019 &mdash; 2021</p>
+              </div>
+              <div class="job">
+                <p class="role">Primary School Teaching Degree</p>
+                <p class="meta">Instituto Pablo VI &middot; 2008 &mdash; 2011</p>
+              </div>
+
+              <h3 style="margin-top:34px">Courses</h3>
+              <div class="job">
+                <p class="role">The Complete JavaScript Course</p>
+                <p class="meta">Jonas Schmedtmann &middot; Udemy &middot; 2023</p>
+              </div>
+              <div class="job">
+                <p class="role">The Complete React Native + Hooks Course</p>
+                <p class="meta">Stephen Grider &middot; Udemy &middot; 2025</p>
+              </div>
+
+              <h3 style="margin-top:34px">Languages</h3>
+              <p>
+                Spanish (native) &middot; English (professional working proficiency
+                &mdash; all technical work, code and documentation) &middot;
+                Portuguese (conversational)
+              </p>
+
+              <h3 style="margin-top:34px">References</h3>
+              <p>Available on request.</p>
+            </div>
+
+            <div class="cv-block reveal" data-delay="2">
+              <h3>Backend</h3>
+              <div class="taglist">
+                <span class="chip">PHP</span><span class="chip">Laravel 12</span>
+                <span class="chip">PostgreSQL</span><span class="chip">MySQL</span>
+                <span class="chip">REST APIs</span><span class="chip">Sanctum</span>
+                <span class="chip">WebSockets</span><span class="chip">Full-text search</span>
+                <span class="chip">Repository pattern</span><span class="chip">Queues &amp; commands</span>
+              </div>
+
+              <h3 style="margin-top:34px">Frontend</h3>
+              <div class="taglist">
+                <span class="chip">React</span><span class="chip">TypeScript</span>
+                <span class="chip">JavaScript</span><span class="chip">Vite</span>
+                <span class="chip">React Native</span><span class="chip">HTML &amp; CSS</span>
+              </div>
+
+              <h3 style="margin-top:34px">Infrastructure &amp; tooling</h3>
+              <div class="taglist">
+                <span class="chip">Git &amp; GitHub</span><span class="chip">Postman</span>
+                <span class="chip">AWS S3</span><span class="chip">Cloudflare R2 &amp; Pages</span>
+                <span class="chip">Railway</span><span class="chip">Payment integration</span>
+                <span class="chip">SEO &amp; structured data</span>
+              </div>
+
+              <h3 style="margin-top:34px">Practice</h3>
+              <div class="taglist">
+                <span class="chip">Separation of concerns</span><span class="chip">SRP</span>
+                <span class="chip">Dependency injection</span><span class="chip">Custom exceptions</span>
+                <span class="chip">Security auditing</span><span class="chip">Technical documentation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================== OUTRO -->
+      <section class="outro">
+        <h2 class="reveal">Would you like to work with me?</h2>
+        <p class="reveal" data-delay="1">
+          That is the whole question. Everything above is the answer to
+          &ldquo;why&rdquo;.
+        </p>
+        <div class="outro-actions reveal" data-delay="2">
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=luciaprograma@gmail.com" class="btn btn-play" target="_blank" rel="noopener">
+            <i class="fas fa-envelope"></i> Write to me
+          </a>
+          <a href="cv/cv-en.html" class="btn btn-ghost"><i class="fas fa-file-lines"></i> Download the resume</a>
+        </div>
+        <div class="socials reveal" data-delay="3">
+          <a href="https://wa.me/5492234557946" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.linkedin.com/in/luciaguzmandev/" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/luciaprograma" aria-label="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+          <a href="https://www.youtube.com/@luciaprograma" aria-label="YouTube" target="_blank" rel="noopener"><i class="fab fa-youtube"></i></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>&copy; 2026 Lucia Guzman</span>
+      <span>Mar del Plata, Buenos Aires, Argentina</span>
+    </footer>
+
+  </body>
+</html>

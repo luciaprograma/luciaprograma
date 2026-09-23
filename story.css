@@ -1,0 +1,670 @@
+/* Lucia Guzman — story portfolio
+   Chaptered, cinematic. Palette inherited from style.css, pushed darker. */
+
+:root {
+  --bg: #0c0c0d;
+  --bg-lift: #141416;
+  --panel: #1b1b1e;
+  --line: #2a2a2e;
+  --line-strong: #3d3d43;
+  --text: #ece7dd;
+  --text-soft: #cec8bd;
+  --text-dim: #948e85;
+  --text-faint: #6d6862;
+  --accent: #1e90ff;
+  --accent-warm: #e0b86a;
+  --display: "Space Grotesk", sans-serif;
+  --body: "Source Sans 3", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --wrap: 1180px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* overflow-x: clip, not hidden. Both stop the sideways scroll the oversized
+   chapter numerals would otherwise create, but `hidden` turns the element
+   into a scroll container and silently kills `position: sticky` inside it —
+   which is what holds the two panels beside each chapter. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+
+/* ---------------------------------------------------------------- HEADER */
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 clamp(16px, 4vw, 40px);
+  background: rgba(12, 12, 13, 0.78);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.bar.is-scrolled { border-bottom-color: var(--line); }
+
+.bar-brand {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bar-spacer { flex: 1; }
+
+.bar-nav {
+  display: flex;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.bar-nav a {
+  color: var(--text-faint);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.bar-nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+.bar-nav a.is-active { color: var(--accent); }
+
+.bar-cta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 8px 16px;
+  white-space: nowrap;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.bar-cta:hover { border-color: var(--accent); color: #fff; }
+
+.bar-langs { display: flex; gap: 7px; align-items: center; }
+.bar-langs img {
+  width: 20px; height: 20px; border-radius: 50%;
+  object-fit: cover; border: 1px solid var(--line-strong); opacity: 0.75;
+  transition: opacity 0.2s;
+}
+.bar-langs a:hover img { opacity: 1; }
+
+/* ------------------------------------------------------------- PROGRESS */
+
+.rail {
+  position: fixed;
+  left: clamp(12px, 2.4vw, 26px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 55;
+  display: grid;
+  gap: 14px;
+}
+
+.rail button {
+  all: unset;
+  cursor: pointer;
+  width: 26px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line-strong);
+  transition: background 0.3s var(--ease), width 0.3s var(--ease);
+}
+
+.rail button:hover { background: var(--text-dim); }
+.rail button.is-active { background: var(--accent); width: 40px; }
+
+/* ----------------------------------------------------------- TITLE CARD */
+
+.title-card {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: 104px clamp(20px, 6vw, 40px) 64px;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  position: relative;
+}
+
+.title-card::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto -30%;
+  height: 90vh;
+  background: radial-gradient(closest-side, rgba(30, 144, 255, 0.14), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.series-tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 26px;
+}
+
+/* Sized so the whole title card — headline, logline and both buttons —
+   fits on a 1366x768 laptop without scrolling. That screen is the one the
+   page has to win on: it is what sits on most desks. */
+.title-card h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(40px, 6.2vw, 86px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+.title-card .logline {
+  font-size: clamp(18px, 1.9vw, 23px);
+  line-height: 1.45;
+  font-weight: 300;
+  color: var(--text-soft);
+  max-width: 620px;
+  margin-bottom: 18px;
+  text-wrap: balance;
+}
+
+.title-meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 32px;
+}
+
+.title-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 28px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.25s, border-color 0.25s, color 0.25s, transform 0.25s var(--ease);
+}
+
+.btn-play { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-play:hover { background: #4aa5ff; transform: translateY(-2px); }
+
+.btn-ghost { color: var(--text); border-color: var(--line-strong); }
+.btn-ghost:hover { border-color: var(--text); color: #fff; transform: translateY(-2px); }
+
+/* -------------------------------------------------------- EPISODE INDEX */
+
+.index-strip {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-lift);
+  padding: 52px clamp(20px, 6vw, 40px);
+}
+
+.index-inner { max-width: var(--wrap); margin: 0 auto; }
+
+.index-head {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 26px;
+}
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.ep-card {
+  display: block;
+  text-decoration: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  transition: border-color 0.25s, transform 0.25s var(--ease), background 0.25s;
+}
+
+.ep-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  background: #202024;
+}
+
+.ep-card .n {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.ep-card h3 {
+  font-family: var(--display);
+  font-size: 19px;
+  letter-spacing: -0.015em;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.ep-card p {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--text-dim);
+  text-wrap: pretty;
+}
+
+/* --------------------------------------------------------------- CHAPTER */
+
+.chapter {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: 110px clamp(20px, 6vw, 40px) 90px;
+  position: relative;
+  border-top: 1px solid var(--line);
+  /* clip, not hidden — same reason as on <html>: hidden would make this
+     section a scroll container and the panels inside would stop sticking. */
+  overflow: clip;
+}
+
+.chapter:nth-of-type(even) { background: var(--bg-lift); }
+
+.chapter-inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.watermark {
+  position: absolute;
+  right: -0.06em;
+  bottom: -0.28em;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(200px, 34vw, 460px);
+  line-height: 1;
+  color: #fff;
+  opacity: 0.022;
+  pointer-events: none;
+  user-select: none;
+}
+
+.chapter-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.chapter-eyebrow .years { color: var(--text-faint); }
+
+.chapter h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(34px, 5.4vw, 62px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: #fff;
+  margin-bottom: 22px;
+  text-wrap: balance;
+}
+
+.hook {
+  font-size: clamp(19px, 2.1vw, 25px);
+  line-height: 1.45;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--accent-warm);
+  border-left: 2px solid var(--accent-warm);
+  padding-left: 20px;
+  margin-bottom: 30px;
+  max-width: 620px;
+  text-wrap: pretty;
+}
+
+.scene p {
+  font-size: 17.5px;
+  line-height: 1.68;
+  color: var(--text-soft);
+  max-width: 620px;
+  margin-bottom: 18px;
+  text-wrap: pretty;
+}
+
+.scene ul {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  max-width: 620px;
+  margin-bottom: 18px;
+}
+
+.scene ul li {
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--text-soft);
+  padding-left: 22px;
+  position: relative;
+  text-wrap: pretty;
+}
+
+.scene ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 9px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.scene strong { color: #fff; font-weight: 600; }
+
+/* value + problems panels */
+
+.panels { position: sticky; top: 96px; display: grid; gap: 16px; }
+
+.value {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 26px;
+}
+
+.value h4 {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+.value ul { list-style: none; display: grid; gap: 16px; }
+
+.value li {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--text-soft);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  text-wrap: pretty;
+}
+
+.value li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+/* the "problems I can take on" variant — quoted in the company's own voice */
+
+.problems {
+  background: transparent;
+  border-color: var(--line-strong);
+  border-left: 2px solid var(--accent-warm);
+}
+
+.problems h4 { color: var(--accent-warm); }
+
+.problems ul { gap: 13px; }
+
+.problems li {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--text-dim);
+  padding-bottom: 13px;
+}
+
+.problems li::before { content: "\201C"; }
+.problems li::after { content: "\201D"; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
+
+.chip {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  color: var(--text-dim);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 5px 9px;
+}
+
+/* chapter footer nav */
+
+.chapter-nav {
+  max-width: var(--wrap);
+  margin: 48px auto 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.chapter-nav a {
+  color: var(--text-faint);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.chapter-nav a:hover { color: var(--accent); }
+
+/* ------------------------------------------------------------ CV SECTION */
+
+.dossier { padding: 90px clamp(20px, 6vw, 40px); border-top: 1px solid var(--line); }
+.dossier-inner { max-width: var(--wrap); margin: 0 auto; }
+
+.dossier h2 {
+  font-family: var(--display);
+  font-size: clamp(30px, 4vw, 44px);
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.dossier .dek {
+  font-size: 17px;
+  color: var(--text-dim);
+  margin-bottom: 48px;
+  max-width: 620px;
+  text-wrap: pretty;
+}
+
+.cv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px 56px;
+}
+
+.cv-block h3 {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.job { margin-bottom: 22px; }
+
+.job .role {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 3px;
+}
+
+.job .meta {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  margin-bottom: 9px;
+}
+
+.job p { font-size: 15.5px; line-height: 1.58; color: var(--text-soft); text-wrap: pretty; }
+
+.cv-block > p { font-size: 15.5px; line-height: 1.6; color: var(--text-soft); }
+
+.taglist { display: flex; flex-wrap: wrap; gap: 7px; }
+
+/* ---------------------------------------------------------------- OUTRO */
+
+.outro {
+  border-top: 1px solid var(--line);
+  background: var(--bg-lift);
+  padding: 96px clamp(20px, 6vw, 40px);
+  text-align: center;
+}
+
+.outro h2 {
+  font-family: var(--display);
+  font-size: clamp(32px, 5.4vw, 58px);
+  letter-spacing: -0.035em;
+  color: #fff;
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+
+.outro p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-soft);
+  max-width: 560px;
+  margin: 0 auto 34px;
+  text-wrap: pretty;
+}
+
+.outro-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+.socials { display: flex; justify-content: center; gap: 12px; margin-top: 40px; }
+
+.socials a {
+  width: 46px; height: 46px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text); text-decoration: none; font-size: 17px;
+  transition: border-color 0.25s, color 0.25s, transform 0.25s var(--ease);
+}
+
+.socials a:hover { border-color: var(--accent); color: #fff; transform: translateY(-3px); }
+
+.foot {
+  padding: 26px clamp(20px, 6vw, 40px);
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.05em;
+  color: var(--text-faint);
+}
+
+/* ------------------------------------------------------------- MOTION */
+
+/* Content is visible by default. It is hidden for the animation ONLY when
+   the inline script in <head> has confirmed JavaScript is running and can
+   turn it back on. If the script never runs — file opened on its own, JS
+   blocked, script 404s — the page reads completely, just without motion. */
+
+.js-anim .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+}
+
+.js-anim .reveal.is-in { opacity: 1; transform: none; }
+
+.js-anim .reveal[data-delay="1"] { transition-delay: 0.09s; }
+.js-anim .reveal[data-delay="2"] { transition-delay: 0.18s; }
+.js-anim .reveal[data-delay="3"] { transition-delay: 0.27s; }
+.js-anim .reveal[data-delay="4"] { transition-delay: 0.36s; }
+
+/* ------------------------------------------------------------ RESPONSIVE */
+
+@media (max-width: 980px) {
+  .chapter-inner { grid-template-columns: 1fr; }
+  .panels { position: static; }
+  .rail { display: none; }
+}
+
+@media (max-width: 720px) {
+  .bar-nav { display: none; }
+  .watermark { display: none; }
+  .chapter { padding: 92px 20px 72px; }
+  .title-card { padding: 100px 20px 64px; }
+  .hook { font-size: 19px; padding-left: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js-anim .reveal { opacity: 1; transform: none; transition: none; }
+  .btn:hover, .ep-card:hover, .socials a:hover { transform: none; }
+}
+
+/* --------------------------------------------------------------- PRINT */
+
+@media print {
+  .bar, .rail, .index-strip, .title-actions, .chapter-nav, .outro-actions, .socials { display: none; }
+  body { background: #fff; color: #111; }
+  .chapter, .dossier, .outro { min-height: 0; padding: 18px 0; border: 0; background: #fff; }
+  .chapter h2, .dossier h2, .outro h2, .title-card h1 { color: #111; }
+  .scene p, .value li, .job p { color: #333; }
+  .watermark { display: none; }
+  .js-anim .reveal { opacity: 1; transform: none; }
+}

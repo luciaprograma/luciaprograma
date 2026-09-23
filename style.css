@@ -128,8 +128,25 @@ img { display: block; }
 /* Resume submenu */
 .menu-item { position: relative; }
 
+/* Puente invisible sobre el hueco de 8px que hay entre el botón y el menú.
+   Sin esto el puntero sale del .menu-item mientras baja y el menú se cierra
+   en el camino. */
+.menu-item::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 100%;
+  height: 14px;
+}
+
 .submenu {
-  display: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  /* Al cerrar espera: si el mouse se sale un instante, el menú no se pierde. */
+  transition: opacity 0.15s ease 0.35s, transform 0.15s ease 0.35s,
+    visibility 0s linear 0.5s;
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
@@ -152,7 +169,15 @@ img { display: block; }
 }
 
 .submenu a:hover { background: rgba(255, 255, 255, 0.08); }
-.menu-item:hover .submenu { display: block; }
+
+/* focus-within: también queda abierto navegando con el teclado. */
+.menu-item:hover .submenu,
+.menu-item:focus-within .submenu {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
 
 /* HERO */
 .hero {
