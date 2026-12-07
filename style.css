@@ -483,6 +483,8 @@ img { display: block; }
 }
 
 .site-footer span { display: inline-flex; align-items: center; gap: 8px; }
+.site-footer .footer-story { color: inherit; text-decoration: underline; text-underline-offset: 3px; opacity: .8; }
+.site-footer .footer-story:hover { opacity: 1; }
 
 /* RESPONSIVE */
 @media (max-width: 900px) {
