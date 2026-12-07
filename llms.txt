@@ -2,7 +2,7 @@
 
 > Full stack developer based in Mar del Plata, Argentina. Specialized in Laravel, React, React Native, TypeScript, MySQL and PostgreSQL. Fluent in Spanish, English, and Portuguese.
 
-Site: https://luciaguzman.com/ (EN), https://luciaguzman.com/index-es.html (ES), https://luciaguzman.com/index-pt.html (PT)
+Site: https://luciaguzman.com/ (EN), https://luciaguzman.com/index-es (ES), https://luciaguzman.com/index-pt (PT)
 Contact: luciaeguzman@gmail.com · WhatsApp +54 9 223 455-7946 · LinkedIn linkedin.com/in/luciaguzmandev · GitHub github.com/luciaprograma
 
 ## Real projects (in production)

@@ -4,37 +4,42 @@
   <url>
     <loc>https://luciaguzman.com/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://luciaguzman.com/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://luciaguzman.com/index-es.html" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://luciaguzman.com/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://luciaguzman.com/index-es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://luciaguzman.com/index-pt" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://luciaguzman.com/" />
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://luciaguzman.com/index-es.html</loc>
+    <loc>https://luciaguzman.com/index-es</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://luciaguzman.com/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://luciaguzman.com/index-es.html" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://luciaguzman.com/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://luciaguzman.com/index-es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://luciaguzman.com/index-pt" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://luciaguzman.com/" />
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://luciaguzman.com/index-pt.html</loc>
+    <loc>https://luciaguzman.com/index-pt</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://luciaguzman.com/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://luciaguzman.com/index-es.html" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://luciaguzman.com/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://luciaguzman.com/index-es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://luciaguzman.com/index-pt" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://luciaguzman.com/" />
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://luciaguzman.com/cv/cv-en.html</loc>
+    <loc>https://luciaguzman.com/story</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://luciaguzman.com/cv/cv-en</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://luciaguzman.com/cv/cv-es.html</loc>
+    <loc>https://luciaguzman.com/cv/cv-es</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
