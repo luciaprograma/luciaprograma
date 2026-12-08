@@ -2,7 +2,7 @@
    Sin IA. Habla con el backend Laravel (portfolio-api). */
 (function () {
   // URL del backend en producción. Mientras esté vacía, el formulario solo aparece en local.
-  var PROD_API = "";
+  var PROD_API = "https://luciaprograma-production.up.railway.app/api/chat";
   var LOCAL_API = "http://localhost:8000/api/chat";
 
   var isLocal = ["localhost", "127.0.0.1", ""].indexOf(location.hostname) !== -1;
