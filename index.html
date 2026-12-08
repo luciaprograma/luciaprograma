@@ -2,6 +2,29 @@
 <html lang="en">
   <head>
 
+  <script>
+    // Idioma por defecto segun el navegador. Corre antes de pintar la pagina,
+    // solo en la version en ingles, que es la que se sirve en la raiz.
+    // Si la persona ya eligio un idioma con las banderas, manda esa eleccion.
+    (function () {
+      try {
+        var elegido = localStorage.getItem("lang_choice");
+        if (elegido) {
+          if (elegido === "es") location.replace("index-es.html");
+          else if (elegido === "pt") location.replace("index-pt.html");
+          return;
+        }
+        var idiomas = navigator.languages || [navigator.language || ""];
+        for (var i = 0; i < idiomas.length; i++) {
+          var base = String(idiomas[i]).toLowerCase().split("-")[0];
+          if (base === "en") return;
+          if (base === "es") { location.replace("index-es.html"); return; }
+          if (base === "pt") { location.replace("index-pt.html"); return; }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GHQGQ227YE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -43,6 +66,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="chat.css" />
 
     <link
       rel="stylesheet"
@@ -322,5 +346,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <div id="lead-chat"></div>
+    <script src="chat.js" defer></script>
   </body>
 </html>

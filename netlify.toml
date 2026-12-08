@@ -1,0 +1,7 @@
+# El sitio estático se publica desde la raíz del repo.
+# La carpeta backend/ (Laravel, se despliega en Railway) no debe servirse desde Netlify.
+[[redirects]]
+  from = "/backend/*"
+  to = "/404"
+  status = 404
+  force = true

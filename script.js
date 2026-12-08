@@ -9,6 +9,25 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
+// Guarda el idioma que la persona elige con las banderas, para que la deteccion
+// automatica de index.html no la devuelva al idioma del navegador.
+// Va aparte del bloque de GA4: tiene que funcionar aunque GA este bloqueado.
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".lang-switcher a").forEach((a) => {
+    a.addEventListener("click", () => {
+      const href = a.getAttribute("href") || "";
+      const lang = /index-es/.test(href)
+        ? "es"
+        : /index-pt/.test(href)
+        ? "pt"
+        : "en";
+      try {
+        localStorage.setItem("lang_choice", lang);
+      } catch (e) {}
+    });
+  });
+});
+
 (function () {
   // Helpers para GA4
   function track(eventName, params) {
@@ -123,14 +142,16 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
 
-    document.querySelectorAll(".lang-switcher .flag-link").forEach((a) => {
+    document.querySelectorAll(".lang-switcher a").forEach((a) => {
       a.addEventListener("click", () => {
-        const lang =
-          a.querySelector("span")?.textContent?.trim() ||
-          a.getAttribute("aria-label") ||
-          "unknown";
+        const href = a.getAttribute("href") || "";
+        const lang = /index-es/.test(href)
+          ? "es"
+          : /index-pt/.test(href)
+          ? "pt"
+          : "en";
         track("language_switch", {
-          language: lang, // SPA / PT
+          language: lang,
           link_url: a.href,
         });
       });
