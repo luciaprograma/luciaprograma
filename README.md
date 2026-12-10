@@ -46,7 +46,7 @@ You can get in touch with me via the following links:
 - [LinkedIn](https://www.linkedin.com/in/luciaguzmandev)
 - [GitHub](https://github.com/luciaprograma)
 - [YouTube](https://www.youtube.com/@luciaprograma)
-- [Instagram](https://www.instagram.com/luciaprograma/)
+- [Instagram](https://www.instagram.com/lucia_programa/)
 
 Feel free to reach out for collaborations, questions, or learning more about my work!
 
