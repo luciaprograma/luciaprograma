@@ -508,3 +508,48 @@
 }
 
 .lead-chat-panel.lc-steps .lead-chat-note { display: none; }
+
+/* Animación del botón: mancha de luz giratoria + estrellas que chispean */
+.lead-chat-fab {
+  overflow: hidden;
+  isolation: isolate;
+  animation: lc-fab-glow 2.8s ease-in-out infinite;
+}
+.lead-chat-fab::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.45) 70deg,
+    transparent 140deg,
+    rgba(255, 255, 255, 0.18) 220deg,
+    transparent 300deg);
+  filter: blur(6px);
+  animation: lc-fab-spin 3.2s linear infinite;
+  pointer-events: none;
+}
+.lead-chat-fab svg { position: relative; z-index: 1; overflow: visible; }
+.lead-chat-fab svg path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lc-sparkle 2.4s ease-in-out infinite;
+}
+.lead-chat-fab svg path:nth-child(2) { animation-delay: 1.2s; }
+.lead-chat-fab:hover { filter: brightness(1.1); }
+
+@keyframes lc-fab-spin { to { transform: rotate(360deg); } }
+@keyframes lc-sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  40%      { transform: scale(0.7) rotate(-15deg); opacity: 0.6; }
+  55%      { transform: scale(1.2) rotate(10deg); opacity: 1; filter: drop-shadow(0 0 4px #fff); }
+}
+@keyframes lc-fab-glow {
+  0%, 100% { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(255, 255, 255, 0); }
+  50%      { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 18px 4px rgba(120, 170, 255, 0.45); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lead-chat-fab, .lead-chat-fab::before, .lead-chat-fab svg path { animation: none; }
+}
