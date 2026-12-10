@@ -41,7 +41,7 @@ This portfolio is built using the following technologies:
 
 You can get in touch with me via the following links:
 
-- [Email](mailto:luciaeguzman@gmail.com)
+- [Email](mailto:hola@luciaguzman.com)
 - [WhatsApp](https://wa.me/5492234557946)
 - [LinkedIn](https://www.linkedin.com/in/luciaguzmandev)
 - [GitHub](https://github.com/luciaprograma)

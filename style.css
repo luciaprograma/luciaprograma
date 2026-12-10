@@ -421,6 +421,13 @@ img { display: block; }
   color: var(--text-soft);
 }
 
+/* SERVICES */
+.services { border-top: 1px solid var(--line); }
+.services .section-head h2 { margin-bottom: 0; }
+.services-intro { max-width: 680px; margin: -20px 0 40px; font-size: 17px; color: var(--text-soft); }
+.services-cta { margin-top: 40px; font-size: 16px; color: var(--text-soft); }
+.services-cta a, .contact p a { color: var(--accent); }
+
 /* CONTACT */
 .contact { background: var(--bg-alt); border-top: 1px solid var(--line); }
 

@@ -223,6 +223,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const seen = new Set();
     const sectionSelectors = [
       ".hero",
+      "#services",
+      "#work",
       ".about-me",
       "#backend-projects",
       "#web-proyects",
